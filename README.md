@@ -17,6 +17,21 @@ For a deeper discussion on the motivation behind Qonscious, read [our article](h
 - Rich, uniform results from all backends, including backend configuration, and any figures of merit you need as conditional context
 - Built-in logging, extensibility, and fallback logic
 
+# How to use Qonscious
+
+Choose a backend adapter for a simulator or QPU, define checks that pair a figure of merit with a decision function, and supply the actions for pass and fail. For example, you can run a circuit when the measured CHSH score exceeds 2 and record the measurement with a callback otherwise.
+
+```mermaid
+flowchart TD
+    inputs["Backend adapter, merit checks, and pass/fail actions"] --> runner["run_conditionally(...)"]
+    runner --> evaluate["Evaluate each figure of merit on the backend and apply its decision function"]
+    evaluate --> decision{"Did every check pass?"}
+    decision -->|Yes| pass["Run on_pass, e.g. execute the circuit"]
+    decision -->|No| fail["Run on_fail, e.g. record the measurement"]
+    pass --> result["QonsciousResult: pass/fail, merit results, and experiment result if available"]
+    fail --> result
+```
+
 # Use cases
 
 These are some scenarios where you may use Qonscious:
@@ -35,11 +50,11 @@ We encourage installing Qiskit via pip to make sure you have the latest released
 pip install qonscious
 ````
 
-If you preffer working on the source code (or you'd like to contribute to the development of Qonscious read the [instructions for contributos](CONTRIBUTING.md))
+If you'd like to work on the source code or contribute to Qonscious, see the [contribution instructions](https://github.com/lifia-unlp/qonscious/blob/main/CONTRIBUTING.md).
 
 # Examples
 
-The [notebooks](./notebooks/) folder contains several examples of using Qonscious in different use cases. 
+The [notebooks](https://github.com/lifia-unlp/qonscious/tree/main/notebooks) folder contains several examples of using Qonscious in different use cases.
 
 We suggest you start with **chsh_test_demo.ipynb** which is also available as a [Google Colab Notebook](https://colab.research.google.com/drive/1tCTBrpzUH6uqZHWCY5nXOtXAv9bBfHXd?usp=sharing). There is even a [youtube tutorial](https://www.youtube.com/watch?v=mNkhzWlUE0g) covering this specific usage example.  
 
