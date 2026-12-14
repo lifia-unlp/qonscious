@@ -12,5 +12,7 @@
 
 # Qonscious 
 
---8<-- "README.md"
+--8<-- "README.md:overview"
 
+
+[qonscious-workflow]: assets/qonscious-workflow.png

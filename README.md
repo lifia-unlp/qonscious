@@ -1,3 +1,4 @@
+<!-- --8<-- [start:overview] -->
 [![CI](https://github.com/lifia-unlp/qonscious/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lifia-unlp/qonscious/actions/workflows/ci.yml)
 
 **Qonscious** is a runtime framework designed to support the conditional execution of quantum circuits based on resource introspection. It helps you build quantum applications that are aware of backend conditions — such as entanglement, coherence, or fidelity — before execution.
@@ -19,18 +20,11 @@ For a deeper discussion on the motivation behind Qonscious, read [our article](h
 
 # How to use Qonscious
 
-Choose a backend adapter for a simulator or QPU, define checks that pair a figure of merit with a decision function, and supply the actions for pass and fail. For example, you can run a circuit when the measured CHSH score exceeds 2 and record the measurement with a callback otherwise.
+![Workflow from defining a quantum algorithm and its resource requirements to executing it, applying a fallback, or stopping][qonscious-workflow]
 
-```mermaid
-flowchart TD
-    inputs["Backend adapter, merit checks, and pass/fail actions"] --> runner["run_conditionally(...)"]
-    runner --> evaluate["Evaluate each figure of merit on the backend and apply its decision function"]
-    evaluate --> decision{"Did every check pass?"}
-    decision -->|Yes| pass["Run on_pass, e.g. execute the circuit"]
-    decision -->|No| fail["Run on_fail, e.g. record the measurement"]
-    pass --> result["QonsciousResult: pass/fail, merit results, and experiment result if available"]
-    fail --> result
-```
+*Source: [Figure 1 of the Qonscious paper](https://arxiv.org/html/2508.19276v1#S5.F1).*
+
+Qonscious implements the runtime decision with `run_conditionally(...)`. Supply a backend adapter, the resource checks, an `on_pass` action for when all checks pass, and an `on_fail` action for when any check fails. The fail action can report the measurements or implement a fallback.
 
 # Use cases
 
@@ -62,11 +56,7 @@ We suggest you start with **chsh_test_demo.ipynb** which is also available as a 
 
 Up-to-date documentation is available on [github pages](https://lifia-unlp.github.io/qonscious/)
 
-The API reference's [home page](https://lifia-unlp.github.io/qonscious/reference/) provides a good overview of all important elements and their relationships. 
+The API reference's [home page](https://lifia-unlp.github.io/qonscious/reference/) provides a good overview of all important elements and their relationships.
+<!-- --8<-- [end:overview] -->
 
-
-
-
-
-
-
+[qonscious-workflow]: docs/assets/qonscious-workflow.png
