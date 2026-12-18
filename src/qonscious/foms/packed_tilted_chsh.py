@@ -12,23 +12,20 @@ class PackedTiltedCHSHTest(FigureOfMerit):
     https://www.nature.com/articles/s41534-025-01029-6
     """
 
-
-
     def __init__(self, eta: float = 1.0):
-    """
-    eta: eficiencia de detección o fidelidad promedio de readout (ej: 0.90 para 90%)
-    Se asume simétrica en ambos lados.
-    """
-    
-    
+        """
+        eta: eficiencia de detección o fidelidad promedio de readout (ej: 0.90 para 90%)
+        Se asume simétrica en ambos lados.
+        """
+
         if not 0.66 < eta <= 1.0:
             raise ValueError("eta debe estar entre ~0.67 y 1.0 para tener ventaja cuántica")
         self.eta = float(eta)
         self.alpha = 0.0 if eta >= 1.0 else (1.0 / eta - 1.0)
-        
+
         # Parámetros óptimos para tilted CHSH
-        self.beta = np.pi/4 if self.alpha == 0 else np.arctan(np.sqrt(self.alpha))
-        
+        self.beta = np.pi / 4 if self.alpha == 0 else np.arctan(np.sqrt(self.alpha))
+
     def _max_quantum_value(self) -> float:
         return 2.0 * np.sqrt(2.0 * (1.0 + self.alpha))
 
@@ -40,17 +37,17 @@ class PackedTiltedCHSHTest(FigureOfMerit):
 
     def _build_measurement_circuit(self, alice_setting: int, bob_setting: int) -> QuantumCircuit:
         qc = self._build_bell_state()
-        
+
         # Alice: A0=Z, A1=X
         if alice_setting == 1:
             qc.h(0)
-        
+
         # Bob: B0 a -45°, B1 a +45°
         if bob_setting == 0:
-            qc.ry(-np.pi/4, 1)
+            qc.ry(-np.pi / 4, 1)
         else:
-            qc.ry(+np.pi/4, 1)
-        
+            qc.ry(+np.pi / 4, 1)
+
         qc.measure([0, 1], [0, 1])
         return qc
 
@@ -58,31 +55,31 @@ class PackedTiltedCHSHTest(FigureOfMerit):
         total = sum(counts.values())
         if total == 0:
             return 0.0
-        
+
         corr = 0
         for outcome, count in counts.items():
             if len(outcome) >= 2:
                 a, b = int(outcome[0]), int(outcome[1])
                 corr += (1 if a == b else -1) * count
-        
+
         return corr / total
 
     def _compute_single_expectation(self, counts: dict) -> float:
         total = sum(counts.values())
         if total == 0:
             return 0.0
-        
+
         exp = 0
         for outcome, count in counts.items():
             if len(outcome) >= 1:
                 bit = int(outcome[0])
                 exp += (1 if bit == 0 else -1) * count
-        
+
         return exp / total
 
     def evaluate(self, backend_adapter, **kwargs):
         shots = kwargs.get("shots", 100000)
-        
+
         expectations = {}
         for a in [0, 1]:
             for b in [0, 1]:
